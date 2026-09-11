@@ -120,6 +120,7 @@ body{margin:0;background:var(--c-cream);color:var(--c-text);font-family:var(--fo
 /* body */
 .article-body p{margin:0 0 1.2rem;}
 .article-body h2{font-family:var(--font-display);color:var(--c-navy);margin-top:2.5rem;}
+.article-body h3{scroll-margin-top:120px;}
 
 @media(max-width:480px){
   .article-title{font-size:1.7rem;}
@@ -208,6 +209,7 @@ body{margin:0;background:var(--c-cream);color:var(--c-text);font-family:var(--fo
   .prose-layout,
   .prose-layout.rail-collapsed{ grid-template-columns:1fr;gap:2rem; }
   .prose-layout .issue-grid{ grid-template-columns:repeat(2,1fr); }
+  .marg-sub{ font-family:var(--font-mono);font-size:1.2rem;}
   .marg-rail{ position:static; }
   .marg-toggle{ display:none; }
   .rail-collapsed .marg-head,
@@ -218,3 +220,97 @@ body{margin:0;background:var(--c-cream);color:var(--c-text);font-family:var(--fo
               -webkit-mask-image:none;mask-image:none; }
   .rec,.rec:first-child{ border-top:1px solid var(--c-navy-faint);padding-top:.85rem; }
 }
+
+/* ======================================== */
+/* === Scrollable Table of Contents ToC === */
+/* ======================================== */
+
+.toc{
+  position:fixed;
+  top:6.5rem;                                 /* clears the sticky header */
+  /* pin the rail's right edge to the left gutter of the 680px column */
+  right:calc(50% + 340px + 2rem);
+  width:320px;
+  max-height:calc(100vh - 11rem);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-right:.4rem;
+  z-index:5;
+  opacity:1;
+  transition:opacity .3s ease;
+
+  scrollbar-width:thin;
+  scrollbar-color:var(--c-navy-faint) transparent;
+}
+.toc::-webkit-scrollbar{ width:6px; }
+.toc::-webkit-scrollbar-thumb{ background:var(--c-navy-faint);border-radius:3px; }
+
+
+.toc-list{ list-style:none;margin:0;padding:0; }
+
+.toc-item a{
+  display:block;
+  padding:.12rem 0 .12rem .8rem;
+  border-left:2px solid transparent;
+  font-family:var(--font-body);
+  font-size:.85rem;
+  font-weight:400;
+  line-height:1.35;
+  color:var(--c-text-soft);
+  text-decoration:none;
+  transition:color .2s ease,border-color .2s ease;
+}
+.toc-item a:hover{ color:var(--c-navy); }
+.toc-item a:focus-visible{ outline:2px solid var(--c-orange);outline-offset:2px; }
+
+/* nested h3 entries sit in a step */
+.toc-h3 a{ padding-left:1.6rem;font-size:.8rem; }
+
+/*active section*/
+.toc-item a.is-current{
+  color:var(--c-navy);
+  font-weight:600;
+  border-left-color:var(--c-orange);
+}
+
+/* when no gutter space left for a toc */
+@media(max-width:1179px){
+  .toc{ display:none; }
+}
+
+
+/* spade icon as button used jumps back to the top of the page */
+.toc-foot{ /*divider before the spade button*/
+  margin-top:.9rem;
+  padding-top:.5rem;
+  border-top:1px solid var(--c-navy-faint);
+  text-align:center;
+}
+.toc-top{
+  display:inline-block;
+  padding:0;
+  background:none;
+  border:none;
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  line-height:1;
+  color:var(--c-text-soft);
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.toc-top:hover{ color:var(--c-orange); }
+.toc-top:focus-visible{ outline:2px solid var(--c-orange);outline-offset:3px; }
+
+.toc-top-hint{
+  display:block;
+  margin-top:.2rem;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:.78rem;
+  color:var(--c-text-soft);
+  opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+.toc-foot:hover .toc-top-hint,
+.toc-top:focus-visible ~ .toc-top-hint{ opacity:1; }

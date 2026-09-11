@@ -333,6 +333,131 @@ if (margList) {
     })
     .catch(err => {
       console.error('Marginalia failed to load:', err);
-      margList.innerHTML = '<p class="rec-note">Couldn’t load recommendations.</p>';
+      margList.innerHTML = '<p class="rec-note">Couldn\'t load recommendations.</p>';
     });
 }
+
+
+// =================
+// Scrollable ToC
+// =================
+// ===== Prose: article table of contents (append to script.js) =====
+(() => {
+  const articleBody = document.querySelector('.article-body');
+  if (!articleBody) return;
+
+  const headings = [...articleBody.querySelectorAll('h2, h3')];
+  if (headings.length < 2) return;            // a single section doesn't need a rail
+
+  const HEADER_OFFSET = 120;                   // px of sticky header to scroll past
+  const MIN_TOP = 130;                        // px — where the rail pins once scrolled (6.5rem)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- 1. give every heading a stable id (so the anchors work) ---
+  const used = new Set(headings.filter(h => h.id).map(h => h.id));
+  const slugify = (text) => {
+    const base = text.toLowerCase().trim()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')   // strip accents
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-{2,}/g, '-') || 'section';
+    let slug = base, n = 2;
+    while (used.has(slug)) slug = `${base}-${n++}`;
+    used.add(slug);
+    return slug;
+  };
+  headings.forEach(h => { if (!h.id) h.id = slugify(h.textContent); });
+
+  // --- 2. build the rail ---
+  const nav = document.createElement('nav');
+  nav.className = 'toc';
+  nav.setAttribute('aria-label', 'Table of contents');
+
+  const list = document.createElement('ul');
+  list.className = 'toc-list';
+  const links = headings.map(h => {
+    const li = document.createElement('li');
+    li.className = `toc-item toc-${h.tagName.toLowerCase()}`;
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    list.appendChild(li);
+    return a;
+  });
+  nav.appendChild(list);
+
+  const foot = document.createElement('div');
+  foot.className = 'toc-foot';
+
+  const toTop = document.createElement('button');
+  toTop.className = 'toc-top';
+  toTop.type = 'button';
+  toTop.textContent = '\u2660';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+  );
+  foot.appendChild(toTop);
+
+  const hint = document.createElement('span');
+  hint.className = 'toc-top-hint';
+  hint.textContent = 'Back to top';
+  hint.setAttribute('aria-hidden', 'true');
+  foot.appendChild(hint);
+
+  nav.appendChild(foot);
+  document.body.appendChild(nav);
+
+  // --- 3. start level with the article body, then pin below the header ---
+  const position = () => {
+    const top = Math.max(MIN_TOP, articleBody.getBoundingClientRect().top);
+    nav.style.top = `${top}px`;
+    nav.style.maxHeight = `${window.innerHeight - MIN_TOP - 48}px`;
+  };
+
+  // --- 4. track the current section ---
+  let current = -1;
+  const setActive = (i) => {
+    if (i === current) return;
+    links[current]?.classList.remove('is-current');
+    links[i]?.classList.add('is-current');
+    links[i]?.scrollIntoView({ block: 'nearest' });   // keep it visible in a long rail
+    current = i;
+  };
+
+  const update = () => {
+    const line = window.innerHeight * 0.3;     // activation line, 30% down the viewport
+    let i = 0;
+    for (let k = 0; k < headings.length; k++) {
+      if (headings[k].getBoundingClientRect().top <= line) i = k;
+      else break;
+    }
+    // bottom of the page: the last section wins even if it's short
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      i = headings.length - 1;
+    }
+    setActive(i);
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; position(); update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  position();
+  update();
+
+  // --- 5. clicking a link lands below the header ---
+  links.forEach((a, i) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const top = headings[i].getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      history.replaceState(null, '', `#${headings[i].id}`);
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+})();
