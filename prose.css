@@ -120,7 +120,7 @@ body{margin:0;background:var(--c-cream);color:var(--c-text);font-family:var(--fo
 /* body */
 .article-body p{margin:0 0 1.2rem;}
 .article-body h2{font-family:var(--font-display);color:var(--c-navy);margin-top:2.5rem;}
-.article-body h3{scroll-margin-top:120px;}
+.article-body h3{font-size:12pt;font-weight:500;scroll-margin-top:120px;}
 
 @media(max-width:480px){
   .article-title{font-size:1.7rem;}
@@ -220,6 +220,10 @@ body{margin:0;background:var(--c-cream);color:var(--c-text);font-family:var(--fo
               -webkit-mask-image:none;mask-image:none; }
   .rec,.rec:first-child{ border-top:1px solid var(--c-navy-faint);padding-top:.85rem; }
 }
+
+/* ==== Issue === */
+
+
 
 /* ======================================== */
 /* === Scrollable Table of Contents ToC === */
