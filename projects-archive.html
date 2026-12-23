@@ -149,7 +149,6 @@
           <div class="portfolio-image">
             <img src="images/thumbnails/fridge-thumbnail.png" alt="Fridge Project">
           </div>
-
           <div class="portfolio-content">
             <h3 class="portfolio-title">MULTI-STAGE PELTIER MODULE BASED COMPRESSOR-LESS REFRIGERATOR</h3>
             <div class="portfolio-labels">
@@ -327,9 +326,9 @@
       <article class="project-article" data-project="ecg-pcb">
        
         <!-- UNDER CONSTRUCTION -->
-        <div class="construction-overlay"></div>
+        <!-- <div class="construction-overlay"></div>
         <div class="construction">This page is under construction <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1c3752"><path d="M600-40H440q-17 0-28.5-11.5T400-80v-240q0-17 11.5-28.5T440-360h40v-120H160q-33 0-56.5-23.5T80-560v-160q0-33 23.5-56.5T160-800h80v-40q0-17 11.5-28.5T280-880h480q17 0 28.5 11.5T800-840v160q0 17-11.5 28.5T760-640H280q-17 0-28.5-11.5T240-680v-40h-80v160h320q33 0 56.5 23.5T560-480v120h40q17 0 28.5 11.5T640-320v240q0 17-11.5 28.5T600-40Zm-120-80h80v-160h-80v160ZM320-720h400v-80H320v80Zm160 600h80-80ZM320-720v-80 80Z"/></svg></div>
-        
+         -->
         <h2>ELECTROCARDIOGRAPHY (ECG) PRINTED CIRCUIT BOARD (PCB) DESIGN</h2>
         <p class="project-date">Fall 2023</p>
         <p id="project-description">
@@ -405,33 +404,78 @@
 
       <!-- 3. MULTI-STAGE PELTIER MODULE (TEC) BASED COMPRESSOR-LESS REFRIGERATOR -->
        <article class="project-article" data-project="fridge">
-        <h2>MULTI-STAGE PELTIER MODULE (TEC) BASED COMPRESSOR-LESS REFRIGERATOR</h2>
+        <h2>THERMOELECTRIC REFRIGERATION UNIT</h2>
         <p class="project-date">Spring 2025</p>
-        <p id="project-description">
-            Decription goes here
-        </p>
+        <p class="project-lead">A Peltier-driven cooling system, fully designed by joined efforts between Mechanical and Electrical Engineers.</p>
 
         <header class="project-tools">
           <span class="project-divider"></span>
-          <ul class="tools-list">
-            <li class="tool-icon">
-              <img src="images/software-images/Arduino_Logo.svg.png" alt="Arduino">
-            </li>
-            <li class="tool-icon">
-              <img src="images/software-images/KiCad-Logo.svg.png" alt="KiCad">
-            </li>
-          </ul>
+          <div class="project-info">
+            <dl class="project-facts">
+              <dt>Context</dt><dd>NYU Abu Dhabi</dd>
+              <dt>Team</dt><dd>7 members</dd>
+              <dt>Role</dt><dd>Circuit design + Team lead</dd>
+              <dt>Output</dt><dd>Working prototype</dd>
+            </dl>
+            <ul class="tools-list">
+              <li class="tool-icon"><img src="images/software-images/Arduino_Logo.svg.png" alt="Arduino"></li>
+              <li class="tool-icon"><img src="images/software-images/KiCad-Logo.svg.png" alt="KiCad"></li>
+            </ul>
+          </div>
           <span class="project-divider"></span>
         </header>
-          <div class="coming-soon">
-              Full article coming soon...
-          </div>
-        <footer class="project-footer">
-          <span class="project-divider"></span>
-          <p class="project-updated">Last updated: 07 Jan 2026</p>
-        </footer>
-      </article>
 
+  <p>This project involved designing, building, and testing a compact thermoelectric refrigerator intended to maintain an adjustable temperature between 2ºC and 12ºC. Unlike compressor-based systems, it uses Peltier modules, which move heat from one face to the other using only an applied current (no refrigerant).</p>
+  <p>The central challenge was compensating for the Peltier module's known inefficiency with electro-mechanical design. The project ran as a class-wide competition between two teams, neither of which reached the target range.</p>
+
+    <div class="img-pair">
+    <figure>
+      <img src="images/fridge-schematic-v2.png" alt="Refrigerator circuit schematic">
+      <figcaption class="card-caption">Fig.1 - KiCad schematic</figcaption>
+    </figure>
+    <figure>
+      <img src="images/fridge-oled-test2.jpeg" alt="OLED Test">
+      <figcaption class="card-caption">Fig.2 - Caption</figcaption>
+    </figure>
+  </div>
+
+
+    <figure class="img-right">
+      <img src="images/fridge-enclosure.jpeg" alt="Prototype circuit in custom cnc-carved enclosure">
+      <figcaption class="card-caption">Fig.3 - Prototype circuit in custom cnc-carved enclosure</figcaption>
+    </figure>
+
+
+  <h3>Goal</h3>
+  <p>Build a working thermoelectric refrigerator from scratch, able to reach and hold a target temperature between 2°C and 12°C, with adjustable control and real-time monitoring.</p>
+
+  <h3>Approach</h3>
+  <p>Two TEC modules (initially stacked, then configured parallel) paired with heat sinks and fans, mounted in a 3D-printed bracket inside an insulated enclosure.</p>
+
+  <h3>Specifications</h3>
+  <ul class="project-specs">
+    <li>Arduino running a PID loop from a temperature sensor</li>
+    <li>TECs driven through MOSFETs (PWM)</li>
+    <li>Rotary encoder for input, OLED for temperature display</li>
+  </ul>
+  <table class="project-table">
+    <tr><th>Metric</th><th>Expected</th><th>Measured</th></tr>
+    <tr><td>Cooling time (hours)</td><td>4-6</td><td>3 (stagnation)</td></tr>
+    <tr><td>Lowest temperature inside (ºC)</td><td>2</td><td>17</td></tr>
+    <tr><td>Power consumption (W)</td><td>80-85</td><td>105</td></tr>
+  </table>
+
+  <h3>Outcome</h3>
+  <p>System control and monitoring worked, and the system cooled fast but plateaued well above target. The limiting factor was heat evacuation: the more you want to cool, the more heat there is to evacuate on the other side. Switching from stacked to parallel TECs improved stability but didn't close the gap.</p>
+
+  <h3>If I did it again</h3>
+  <p>With the team, I would spend more time on the PID tuning, and would lead a deeper study of efficient heat dissipation, as it was a considerable challenge for both the TEC and MOS modules.</p>
+
+  <footer class="project-footer">
+    <span class="project-divider"></span>
+    <p class="project-updated">Last updated: 23 Dec 2026</p>
+  </footer>
+</article>
       <!-- 4. PARKINSON’S DISEASE TREMOR DETECTION -->
        <article class="project-article" data-project="emb-tremor">
         <h2>PARKINSON'S DISEASE TREMOR DETECTION</h2>
